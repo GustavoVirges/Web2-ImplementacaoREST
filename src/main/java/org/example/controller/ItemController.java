@@ -3,6 +3,7 @@ package org.example.controller;
 import jakarta.validation.Valid;
 import org.example.dto.ItemRequest;
 import org.example.dto.ItemResponse;
+import org.example.model.RaridadeItem;
 import org.example.service.ItemService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -44,5 +45,16 @@ public class ItemController {
     @GetMapping
     public List<ItemResponse> selectAll() {
         return service.selectAll();
+    }
+
+    // Selects extras
+    @GetMapping("/raridade/{raridade}")
+    public List<ItemResponse> selectByRaridade(@PathVariable RaridadeItem raridade) {
+        return service.selectByRaridade(raridade);
+    }
+
+    @GetMapping("/jogador/{jogadorId}")
+    public List<ItemResponse> selectByJogador(@PathVariable Long jogadorId) {
+        return service.selectByJogador(jogadorId);
     }
 }

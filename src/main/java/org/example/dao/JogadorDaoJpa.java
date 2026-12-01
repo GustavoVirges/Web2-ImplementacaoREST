@@ -2,6 +2,7 @@ package org.example.dao;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import org.example.model.ClasseJogador;
 import org.example.model.Jogador;
 import org.springframework.stereotype.Repository;
 
@@ -38,6 +39,22 @@ public class JogadorDaoJpa implements JogadorDao {
     @Override
     public List<Jogador> findAll() {
         return em.createQuery("select distinct j from Jogador j left join fetch j.itens order by j.id", Jogador.class)
+                .getResultList();
+    }
+
+    @Override
+    public List<Jogador> findByClasse(ClasseJogador classe) {
+        return em.createQuery("select distinct j from Jogador j left join fetch j.itens "
+                        + "where j.classe = :classe order by j.id", Jogador.class)
+                .setParameter("classe", classe)
+                .getResultList();
+    }
+
+    @Override
+    public List<Jogador> findByCla(String cla) {
+        return em.createQuery("select distinct j from Jogador j left join fetch j.itens "
+                        + "where lower(j.cla) = lower(:cla) order by j.id", Jogador.class)
+                .setParameter("cla", cla)
                 .getResultList();
     }
 

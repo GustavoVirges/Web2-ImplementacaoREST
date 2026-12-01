@@ -5,6 +5,7 @@ import org.example.dto.JogadorRequest;
 import org.example.dto.JogadorResponse;
 import org.example.exception.ConflitoException;
 import org.example.exception.RecursoNaoEncontradoException;
+import org.example.model.ClasseJogador;
 import org.example.model.Jogador;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,6 +52,16 @@ public class JogadorService {
     @Transactional(readOnly = true)
     public List<JogadorResponse> selectAll() {
         return jogadorDao.findAll().stream().map(JogadorResponse::de).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<JogadorResponse> selectByClasse(ClasseJogador classe) {
+        return jogadorDao.findByClasse(classe).stream().map(JogadorResponse::de).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<JogadorResponse> selectByCla(String cla) {
+        return jogadorDao.findByCla(cla.trim()).stream().map(JogadorResponse::de).toList();
     }
 
     private Jogador obter(Long id) {

@@ -3,6 +3,7 @@ package org.example.controller;
 import jakarta.validation.Valid;
 import org.example.dto.JogadorRequest;
 import org.example.dto.JogadorResponse;
+import org.example.model.ClasseJogador;
 import org.example.service.JogadorService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -44,5 +45,16 @@ public class JogadorController {
     @GetMapping
     public List<JogadorResponse> selectAll() {
         return service.selectAll();
+    }
+
+    // Selects extras
+    @GetMapping("/classe/{classe}")
+    public List<JogadorResponse> selectByClasse(@PathVariable ClasseJogador classe) {
+        return service.selectByClasse(classe);
+    }
+
+    @GetMapping("/cla/{cla}")
+    public List<JogadorResponse> selectByCla(@PathVariable String cla) {
+        return service.selectByCla(cla);
     }
 }

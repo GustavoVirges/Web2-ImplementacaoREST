@@ -8,6 +8,7 @@ import org.example.exception.ConflitoException;
 import org.example.exception.RecursoNaoEncontradoException;
 import org.example.model.Item;
 import org.example.model.Jogador;
+import org.example.model.RaridadeItem;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -59,6 +60,17 @@ public class ItemService {
     @Transactional(readOnly = true)
     public List<ItemResponse> selectAll() {
         return itemDao.findAll().stream().map(ItemResponse::de).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<ItemResponse> selectByRaridade(RaridadeItem raridade) {
+        return itemDao.findByRaridade(raridade).stream().map(ItemResponse::de).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<ItemResponse> selectByJogador(Long jogadorId) {
+        obterJogador(jogadorId); // 404 se o jogador não existir
+        return itemDao.findByJogador(jogadorId).stream().map(ItemResponse::de).toList();
     }
 
     private Item obter(Long id) {

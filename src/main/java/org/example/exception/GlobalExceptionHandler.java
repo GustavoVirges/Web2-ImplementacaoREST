@@ -2,20 +2,24 @@ package org.example.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.example.dto.ErroResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-import java.time.OffsetDateTime;
 import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ErroResponse> api(ApiException ex, HttpServletRequest req) {
@@ -48,13 +52,24 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErroResponse> generico(Exception ex, HttpServletRequest req) {
+        // Erros do próprio Spring (endereço inexistente, método HTTP errado, corpo que não é JSON...)
+        // já trazem o código HTTP certo; sem isso eles virariam 500
+        if (ex instanceof ErrorResponse erroSpring) {
+            HttpStatus status = HttpStatus.valueOf(erroSpring.getStatusCode().value());
+            String msg = switch (status) {
+                case NOT_FOUND -> "Endereço não encontrado";
+                case METHOD_NOT_ALLOWED -> "Método HTTP não permitido neste endereço";
+                case UNSUPPORTED_MEDIA_TYPE -> "Formato não suportado: envie JSON (Content-Type: application/json)";
+                default -> "Requisição inválida";
+            };
+            return resposta(status, msg, req, List.of());
+        }
+        log.error("Erro inesperado em {}", req.getRequestURI(), ex);
         return resposta(HttpStatus.INTERNAL_SERVER_ERROR, "Erro interno do servidor", req, List.of());
     }
 
     private ResponseEntity<ErroResponse> resposta(HttpStatus status, String msg,
                                                   HttpServletRequest req, List<String> detalhes) {
-        ErroResponse corpo = new ErroResponse(OffsetDateTime.now().toString(), status.value(),
-                status.getReasonPhrase(), msg, req.getRequestURI(), detalhes);
-        return ResponseEntity.status(status).body(corpo);
+        return ResponseEntity.status(status).body(ErroResponse.de(status, msg, req.getRequestURI(), detalhes));
     }
 }
