@@ -1,4 +1,3 @@
-
 package org.example.controller;
 
 import java.util.List;
@@ -61,12 +60,14 @@ public class ItemController {
 
     // Selects extras
     @GetMapping("/raridade/{raridade}")
-    public List<ItemResponse> selectByRaridade(@PathVariable RaridadeItem raridade) {
-        return service.selectByRaridade(raridade);
+    public List<ItemResponse> selectByRaridade(
+            @PathVariable RaridadeItem raridade) {
+        return itemService.selectByRaridade(raridade);
     }
 
     @GetMapping("/jogador/{jogadorId}")
-    public List<ItemResponse> selectByJogador(@PathVariable Long jogadorId) {
-        return service.selectByJogador(jogadorId);
+    public List<ItemResponse> selectByJogador(
+            @PathVariable Long jogadorId) {
+        return itemService.selectByJogador(jogadorId);
     }
 }

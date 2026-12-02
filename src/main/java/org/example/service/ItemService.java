@@ -59,9 +59,7 @@ public class ItemService {
     public void delete(Long id) {
         Item item = obter(id);
 
-        Jogador jogador = item.getJogador();
-
-        jogador.removerItem(item);
+        itemDao.delete(item);
     }
 
     @Transactional(readOnly = true)
@@ -79,13 +77,20 @@ public class ItemService {
 
     @Transactional(readOnly = true)
     public List<ItemResponse> selectByRaridade(RaridadeItem raridade) {
-        return itemDao.findByRaridade(raridade).stream().map(ItemResponse::de).toList();
+        return itemDao.findByRaridade(raridade)
+                .stream()
+                .map(ItemResponse::de)
+                .toList();
     }
 
     @Transactional(readOnly = true)
     public List<ItemResponse> selectByJogador(Long jogadorId) {
-        obterJogador(jogadorId); // 404 se o jogador não existir
-        return itemDao.findByJogador(jogadorId).stream().map(ItemResponse::de).toList();
+        obterJogador(jogadorId);
+
+        return itemDao.findByJogador(jogadorId)
+                .stream()
+                .map(ItemResponse::de)
+                .toList();
     }
 
     private Item obter(Long id) {
@@ -93,9 +98,9 @@ public class ItemService {
 
         return itemDao.findById(id)
                 .orElseThrow(() ->
-                    new RecursoNaoEncontradoException(
-                        "Item " + id + " não encontrado"
-                    )
+                        new RecursoNaoEncontradoException(
+                                "Item " + id + " não encontrado"
+                        )
                 );
     }
 
@@ -104,9 +109,9 @@ public class ItemService {
 
         return jogadorDao.findById(jogadorId)
                 .orElseThrow(() ->
-                    new RecursoNaoEncontradoException(
-                        "Jogador " + jogadorId + " não encontrado"
-                    )
+                        new RecursoNaoEncontradoException(
+                                "Jogador " + jogadorId + " não encontrado"
+                        )
                 );
     }
 
@@ -121,8 +126,8 @@ public class ItemService {
                 ignorarId)) {
 
             throw new ConflitoException(
-                "O jogador " + jogador.getId()
-                + " já possui um item com o nome '" + nome + "'"
+                    "O jogador " + jogador.getId()
+                    + " já possui um item com o nome '" + nome + "'"
             );
         }
     }

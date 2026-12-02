@@ -1,4 +1,3 @@
-
 package org.example.controller;
 
 import java.util.List;
@@ -61,12 +60,14 @@ public class JogadorController {
 
     // Selects extras
     @GetMapping("/classe/{classe}")
-    public List<JogadorResponse> selectByClasse(@PathVariable ClasseJogador classe) {
-        return service.selectByClasse(classe);
+    public List<JogadorResponse> selectByClasse(
+            @PathVariable ClasseJogador classe) {
+        return jogadorService.selectByClasse(classe);
     }
 
     @GetMapping("/cla/{cla}")
-    public List<JogadorResponse> selectByCla(@PathVariable String cla) {
-        return service.selectByCla(cla);
+    public List<JogadorResponse> selectByCla(
+            @PathVariable String cla) {
+        return jogadorService.selectByCla(cla);
     }
 }

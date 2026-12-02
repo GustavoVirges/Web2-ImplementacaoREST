@@ -65,14 +65,22 @@ public class JogadorService {
                 .toList();
     }
 
+    // Select extra: buscar jogadores por classe
     @Transactional(readOnly = true)
     public List<JogadorResponse> selectByClasse(ClasseJogador classe) {
-        return jogadorDao.findByClasse(classe).stream().map(JogadorResponse::de).toList();
+        return jogadorDao.findByClasse(classe)
+                .stream()
+                .map(JogadorResponse::de)
+                .toList();
     }
 
+    // Select extra: buscar jogadores por clã
     @Transactional(readOnly = true)
     public List<JogadorResponse> selectByCla(String cla) {
-        return jogadorDao.findByCla(cla.trim()).stream().map(JogadorResponse::de).toList();
+        return jogadorDao.findByCla(cla.trim())
+                .stream()
+                .map(JogadorResponse::de)
+                .toList();
     }
 
     private Jogador obter(Long id) {
@@ -80,16 +88,16 @@ public class JogadorService {
 
         return jogadorDao.findById(id)
                 .orElseThrow(() ->
-                    new RecursoNaoEncontradoException(
-                        "Jogador " + id + " não encontrado"
-                    )
+                        new RecursoNaoEncontradoException(
+                                "Jogador " + id + " não encontrado"
+                        )
                 );
     }
 
     private void validarNomeUnico(String nome, Long ignorarId) {
         if (jogadorDao.existsByNome(nome, ignorarId)) {
             throw new ConflitoException(
-                "Já existe um jogador com o nome '" + nome + "'"
+                    "Já existe um jogador com o nome '" + nome + "'"
             );
         }
     }
@@ -103,9 +111,9 @@ public class JogadorService {
         jogador.setNivel(req.nivel());
 
         jogador.setCla(
-            req.cla() == null || req.cla().isBlank()
-                ? null
-                : req.cla().trim()
+                req.cla() == null || req.cla().isBlank()
+                        ? null
+                        : req.cla().trim()
         );
 
         jogador.setClasse(req.classe());
