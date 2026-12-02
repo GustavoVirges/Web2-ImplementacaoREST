@@ -1,8 +1,18 @@
 package org.example.model;
 
-import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "jogadores")
@@ -17,7 +27,7 @@ public class Jogador {
     private String nomeJogador;
 
     // Lado inverso: a chave estrangeira (id_jogador) fica na tabela itens
-    @OneToMany(mappedBy = "jogador", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "jogador", cascade = CascadeType.ALL)
     private List<Item> itens = new ArrayList<>();
 
     @Column(name = "nivel", nullable = false)
