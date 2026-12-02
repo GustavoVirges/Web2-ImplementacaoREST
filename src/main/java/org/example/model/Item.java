@@ -1,6 +1,16 @@
 package org.example.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "itens")
@@ -25,17 +35,39 @@ public class Item {
     @JoinColumn(name = "id_jogador", nullable = false)
     private Jogador jogador;
 
-    public Long getId() { return id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getNomeItem() { return nomeItem; }
-    public void setNomeItem(String nomeItem) { this.nomeItem = nomeItem; }
+    public String getNomeItem() {
+        return nomeItem;
+    }
 
-    public RaridadeItem getRaridade() { return raridade; }
-    public void setRaridade(RaridadeItem raridade) { this.raridade = raridade; }
+    public void setNomeItem(String nomeItem) {
+        this.nomeItem = nomeItem;
+    }
 
-    public int getQuantidade() { return quantidade; }
-    public void setQuantidade(int quantidade) { this.quantidade = quantidade; }
+    public RaridadeItem getRaridade() {
+        return raridade;
+    }
 
-    public Jogador getJogador() { return jogador; }
-    public void setJogador(Jogador jogador) { this.jogador = jogador; }
+    public void setRaridade(RaridadeItem raridade) {
+        this.raridade = raridade;
+    }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(int quantidade) {
+        this.quantidade = quantidade;
+    }
+
+    public Jogador getJogador() {
+        return jogador;
+    }
+
+    public void setJogador(Jogador jogador) {
+        this.jogador = jogador;
+    }
 }
